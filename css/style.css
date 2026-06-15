@@ -86,15 +86,6 @@ section,
   transition: all 0.4s ease;
 }
 
-.hero-bg-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-}
 .hero-section::after {
   content: "";
   position: absolute;
@@ -114,47 +105,6 @@ section,
   align-items: center;
   padding: 20px 5%;
   width: 100%;
-}
-@media (max-width: 768px) {
-  /* 1. ضبط الهيدر (لوجو يمين، منيو يسار) */
-  .navbar-inside {
-    justify-content: space-between;
-    padding: 15px 20px;
-  }
-  .logo {
-    position: static;
-    transform: none;
-  }
-
-  /* 2. إخفاء المنيو الأساسي وإظهار زر الهمبرغر */
-  .hamburger-menu {
-    display: block;
-  }
-  .nav-links {
-    display: none; /* سيتم تفعيله بالجافاسكريبت */
-    /* التنسيقات الأخرى للمنيو الجانبي موجودة عندك بالفعل */
-  }
-
-  /* 3. حركة النصوص بالتسلسل (Staggered Animation) */
-  .hero-content {
-    align-items: center;
-    text-align: center;
-    padding: 0 20px;
-  }
-  .hero-content h1 {
-    font-size: 2rem !important;
-    opacity: 0;
-    animation: fadeInUp 1s forwards;
-  }
-  .hero-content p {
-    font-size: 1.2rem;
-    opacity: 0;
-    animation: fadeInUp 1s forwards 0.3s; /* يتأخر 0.3 ثانية */
-  }
-  .hero-btn {
-    opacity: 0;
-    animation: fadeInUp 1s forwards 0.6s; /* يتأخر 0.6 ثانية */
-  }
 }
 
 /* حركة انسيابية للنصوص */
@@ -184,13 +134,6 @@ section,
   gap: 30px;
   margin-right: auto;
   margin-left: 0;
-}
-
-.nav-links a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.1rem;
 }
 
 .hero-content {
@@ -232,79 +175,6 @@ section,
   color: #333;
 }
 
-@media (max-width: 768px) {
-  .navbar-inside {
-    justify-content: center;
-    padding: 20px;
-  }
-  .logo {
-    position: static;
-    transform: none;
-    margin-right: 0;
-  }
-  .nav-links {
-    margin-right: 0;
-  }
-}
-
-@media (max-width: 768px) {
-  /* تجنب تداخل اللوجو مع القائمة */
-  .navbar-inside {
-    display: flex;
-    justify-content: space-between; /* اللوجو يمين والمنيو يسار */
-    align-items: center;
-    padding: 10px 20px;
-  }
-
-  /* إخفاء الروابط في الحالة العادية للجوال */
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: -100%; /* تكون مخفية خارج الشاشة جهة اليمين */
-    width: 70%;
-    right: auto;
-    height: 100vh;
-    background: #45364b;
-    padding-top: 100px;
-    transition: left 0.4s ease-in-out; /* حركة انسيابية */
-    z-index: 1000;
-    text-align: center;
-  }
-  /* التأكد من أن الهيدر والمنيو فوق أي شيء آخر */
-  .navbar-inside {
-    position: relative;
-    z-index: 10000;
-  }
-  .close-menu {
-    position: absolute;
-    top: 20px;
-    left: 20px; /* نقلنا علامة الإغلاق للجهة الأخرى */
-    right: auto;
-  }
-
-  /* كلاس الفتح عند الضغط */
-  .nav-links.active {
-    display: flex;
-    left: 0; /* تظهر القائمة */
-  }
-
-  /* تنسيق الروابط داخل القائمة المنسدلة */
-  .nav-links a {
-    padding: 20px;
-    font-size: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-}
-/* الصورة الافتراضية للكمبيوتر */
-.hero-bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-}
-
 /* تنسيقات الصور */
 .hero-bg-img {
   position: absolute;
@@ -322,71 +192,11 @@ section,
 }
 
 /* إخفاء صورة الكمبيوتر وإظهار صورة الجوال عند التمرير */
-@media (max-width: 768px) {
-  .desktop-only {
-    display: none !important;
-  }
-  .hero-section {
-    height: 100vh !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start; /* يبدأ التوزيع من الأعلى */
-  }
 
-  /* الصورة تأخذ جزءاً من الارتفاع */
-  .mobile-only {
-    position: relative !important;
-    width: 100%;
-    height: 60% !important; /* الصورة تأخذ 60% من مساحة الشاشة */
-    object-fit: cover; /* لملء المساحة المخصصة لها */
-  }
-
-  /* المحتوى يظهر تحتها في الـ 40% المتبقية */
-  .hero-content {
-    height: 40% !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-    margin-top: 0 !important;
-  }
-}
 /* إخفاء اللوقو في الكمبيوتر */
 .mobile-logo-hero {
   display: none;
 }
-
-/* تنسيق اللوقو للجوال فقط */
-@media (max-width: 768px) {
-  .mobile-logo-hero {
-    display: block !important;
-    width: 350px; /* تحكمي في عرض اللوقو هنا */
-    height: auto;
-    margin-bottom: 40px;
-
-    /* إضافة حركة ظهور لطيفة */
-    animation: fadeIn 1.5s ease-in;
-  }
-  .hero-btn {
-    /* الخصائص القياسية */
-    display: inline-block !important;
-    border-radius: -8px !important; /* جربي 8px أو 10px للحواف */
-    border: 3px solid #f3f2f2 !important;
-    background-color: transparent !important;
-
-    /* لضمان عدم خروج الخلفية عن الحواف في أي متصفح */
-    background-clip: padding-box !important;
-
-    /* التنسيق */
-    padding: 12px 30px !important;
-    font-size: 1.1rem !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    transition: all 0.3s ease !important;
-  }
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -395,6 +205,106 @@ section,
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+/* تنسيق اللوقو للجوال فقط */
+@media (max-width: 768px) {
+  .navbar-inside {
+    justify-content: space-between;
+    padding: 15px 20px;
+    z-index: 10000;
+  }
+  .logo {
+    position: static;
+    transform: none;
+    margin-right: 0;
+  }
+  .mobile-logo-hero {
+    display: block !important;
+    width: 350px;
+    height: auto;
+    margin-bottom: 40px;
+  }
+  .hero-btn {
+    border-radius: 8px !important;
+    border: 3px solid #f3f2f2 !important;
+  }
+
+  /* 2. إخفاء المنيو الأساسي وإظهار زر الهمبرغر */
+  .hamburger-menu {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem !important;
+    opacity: 0;
+    animation: fadeInUp 1s forwards;
+  }
+  .hero-content p {
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fadeInUp 1s forwards 0.3s; /* يتأخر 0.3 ثانية */
+  }
+  .hero-btn {
+    opacity: 0;
+    animation: fadeInUp 1s forwards 0.6s; /* يتأخر 0.6 ثانية */
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100vh;
+    background: #45364b;
+    padding-top: 100px;
+    transition: left 0.4s ease-in-out;
+    z-index: 1000;
+    text-align: center;
+  }
+  .nav-links.active {
+    display: flex;
+    left: 0;
+  }
+  .close-menu {
+    display: block !important;
+    position: absolute !important;
+    top: 20px !important;
+    left: 20px !important;
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    font-size: 2.5rem !important;
+    cursor: pointer;
+    z-index: 10001 !important;
+  }
+  .nav-links a {
+    padding: 20px;
+    font-size: 1.5rem;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+  .hero-section {
+    height: 100vh !important;
+    justify-content: flex-start;
+  }
+
+  .mobile-only {
+    position: relative !important;
+    width: 100%;
+    height: 60% !important;
+    object-fit: cover;
+  }
+  .hero-content {
+    height: 40% !important;
+    align-items: center;
+    padding: 10px;
   }
 }
 /* نهايه النافبار  */
@@ -463,6 +373,35 @@ section,
   text-align: center;
   font-size: 1.3rem;
 }
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column; /* تغيير الاتجاه من صف إلى عمود */
+  }
+
+  .left-side {
+    order: 2; /* النص سيكون في الأسفل */
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding: 30px 20px;
+  }
+
+  .right-side {
+    order: 1; /* الصورة ستكون في الأعلى */
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: 300px; /* يمكنكِ التحكم في ارتفاع الصورة هنا */
+  }
+
+  .sub-headline {
+    font-size: 1.8rem; /* تصغير حجم الخط قليلاً ليناسب الجوال */
+  }
+
+  .description {
+    font-size: 1.1rem;
+    max-width: 100%; /* النص يأخذ كامل عرض الشاشة */
+    margin-bottom: 60px;
+  }
+}
 /* نهايه من نحن  */
 /* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
 /* الصوره الكبيره */
@@ -512,6 +451,14 @@ section {
   font-size: 2.5rem;
   margin-bottom: 10px;
 }
+@media (max-width: 768px) {
+  .overlay h2 {
+    font-size: 1.2rem !important; /* تصغير حجم الخط ليناسب شاشات الجوال */
+    padding: 0 15px; /* إضافة حواف جانبية للنص لضمان عدم ملامسة الحواف */
+    text-align: center; /* التأكد من توسيط النص */
+    line-height: 1.4; /* تحسين المسافة بين الأسطر */
+  }
+}
 /* نهايه الصوره الكبيره  */
 /* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
 /* ===== قسم الخدمات  ===== */
@@ -531,7 +478,6 @@ section {
   margin: 0 auto;
   padding: 20px;
 }
-
 .service-card {
   background: #fff;
   border-radius: 80px 80px 15px 15px;
@@ -546,7 +492,6 @@ section {
 .services-section {
   width: 100%;
   padding: 80px 5%;
-  background-image: url("../images/1.jpg");
   background-size: cover;
   background-attachment: fixed;
 }
@@ -587,20 +532,37 @@ section {
 
 @media (max-width: 768px) {
   .services-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr) !important; /* إجبار عمودين */
+    gap: 30px 10px !important;
+    padding: 10px !important;
+  }
+
+  .service-img {
+    height: 150px !important; /* تصغير الارتفاع ليناسب العمودين */
+    object-fit: cover;
+  }
+
+  .service-name {
+    font-size: 0.9rem !important; /* تصغير الخط لكي لا ينزل لسطرين */
+    padding: 10px 2px !important;
+  }
+
+  .more-btn {
+    width: 90% !important;
+    font-size: 0.8rem !important;
+    padding: 5px 0 !important;
+  }
+
+  .service-card {
+    border-radius: 40px 40px 10px 10px !important; /* تقليل تقويس الزوايا لتناسب الصغر */
   }
 }
-.service-img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  transition: opacity 0.5s ease-in-out;
-}
+
 /* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
 /* ===== قسم آراء العميلات  ===== */
 .testimonials {
   padding: 80px 20px;
-  background: #fdfaf6;
+  background: #fefefe;
   text-align: center;
 }
 
@@ -704,25 +666,25 @@ section {
 
 @media (max-width: 768px) {
   .testimonial-wrapper {
+    display: flex;
     flex-direction: column;
+    align-items: center; /* هذا يضمن توسيط العناصر */
+    gap: 20px;
+    padding: 0 10px;
   }
-  .testimonial-box {
-    min-height: 180px;
-  }
-}
-.testimonials-stack {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  overflow: hidden;
-}
 
-.testimonial-box {
-  transition:
-    transform 0.8s ease,
-    opacity 0.8s ease;
-  position: relative;
+  /* هنا نتحكم في حجم البوكسات لكي لا تأخذ كامل العرض */
+  .testimonials-stack,
+  .feedback-form {
+    width: 90%; /* البوكس سيأخذ 90% من عرض الشاشة فقط */
+    max-width: 500px; /* لن يتجاوز هذا العرض حتى لو كانت الشاشة كبيرة */
+    order: 1; /* الترتيب الافتراضي */
+  }
+
+  /* ترتيب الآراء لتكون أولاً */
+  .testimonials-stack {
+    order: -1;
+  }
 }
 /* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
 /* تنسيقات الفوتر العامة */
