@@ -1,96 +1,237 @@
 :root {
-    --gold: #d4a373;
-    --dark: #2b2d42;
-    --light-pink: #fdf0f5;
-    --white: #ffffff;
+  --gold: #d4a373;
+  --dark: #2b2d42;
+  --light-pink: #fdf0f5;
+  --white: #ffffff;
 }
 
 * {
-    margin: 0; padding: 0; box-sizing: border-box;
-    font-family: 'Tajawal', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Tajawal", sans-serif;
 }
 
-body {
-    background-color: #fafafa;
-    color: var(--dark);
+/* إخفاء الزر في الشاشات الكبيرة */
+.close-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  z-index: 10005;
 }
 
-/* --- الهيدر (كما طلبته) --- */
-/* .navbar {
+.nav-links {
+  display: flex;
+  gap: 30px;
+  margin-right: auto;
+  margin-left: 0;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  position: relative;
+  padding-bottom: 5px;
+  transition: 0.3s;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background-color: #8c93a8;
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+/* النافبار الأساسي */
+/* تنسيقات النافبار والهمبرغر */
+.navbar-inside {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  z-index: 1000;
+}
+
+.hamburger-menu {
+  display: none; /* مخفي في الشاشات الكبيرة */
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10001;
+}
+
+.hamburger-menu .bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  background-color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+/* تنسيق الموبايل */
+@media (max-width: 768px) {
+  .hamburger-menu {
+    display: block !important;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%; /* القائمة مخفية تماماً خارج الشاشة من جهة اليمين */
+    width: 80%;
+    height: 100vh;
+    background: #45364b;
+    padding-top: 80px;
+    transition: 0.4s ease-in-out;
+    z-index: 9999;
+  }
+
+  .nav-links.active {
+    display: flex !important;
+    right: 0 !important; /* القائمة تدخل من اليمين وتستقر عند 0 */
+  }
+
+  .close-menu {
+    display: block !important;
     position: absolute;
-    top: 0; left: 0; width: 100%;
-    height: 90px;
-    display: flex; align-items: center; justify-content: flex-start;
-    background: transparent; z-index: 1000;
-} */
- .navbar.scrolled {
-    background: rgba(58, 31, 45, 0.9) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px); /* لدعم متصفح آيفون */
-    height: 70px !important;
-    position: fixed !important; /* ليظل ظاهراً عند النزول */
-}
- .navbar {
-    position: absolute; /* أو fixed إذا كنتِ تريدينه ثابتاً دائماً */
-    top: 0; left: 0; width: 100%;
-    height: 90px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: transparent; 
-    z-index: 1000;
-    padding: 0 50px;
-    transition: all 0.3s ease; /* إضافة الترانزيشن هنا */
+    top: 20px;
+    left: 20px; /* الزر يكون جهة اليسار داخل القائمة لسهولة الضغط */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+  }
 }
 
-.navbar nav {
-    display: flex; align-items: center;
-    margin-right: auto; padding-left: 40px;
+/* حل مشكلة كبر اللوجو ونقطة العرض */
+.logo {
+  position: absolute; /* يظل اللوجو في مكانه */
+  right: 5%;
 }
-
-.navbar nav a {
-    margin-left: 30px; color: #fff;
-    text-decoration: none; font-size: 15px;
-    transition: 0.3s;
-    text-decoration: none; /* يمنع أي خط تحت النص */
-    outline: none; /* يمنع الخط الأزرق عند النقر */
+.logo img {
+  height: 60px; /* تحكمي في الحجم من هنا فقط */
+  width: auto;
+  display: block;
 }
+@media (max-width: 768px) {
+  /* جعل اللوجو في مكانه الطبيعي */
+  .logo {
+    position: static !important;
+  }
 
-.navbar nav a.active { 
-    color: var(--gold); 
-    border-bottom: 2px solid var(--gold);
+  /* إعداد المنيو ليتحرك من اليمين (RTL) */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%; /* يبدأ من خارج الشاشة من جهة اليمين */
+    width: 80%;
+    height: 100vh;
+    background: #45364b;
+    padding-top: 80px;
+    transition: 0.5s ease-in-out;
+    z-index: 10000;
+  }
 
+  /* الحالة عند الفتح */
+  .nav-links.active {
+    display: flex !important;
+    right: 0 !important; /* يظهر من جهة اليمين */
+  }
+
+  /* تنسيق الروابط داخل المنيو */
+  .nav-links a {
+    padding: 20px;
+    font-size: 1.4rem;
+    color: white;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .close-menu {
+    display: block !important;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 2rem;
+    color: white;
+  }
 }
-
-.logo { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
-.logo img { height: 80px; margin-right: 20px; }
+@media (max-width: 768px) {
+  /* إظهار زر الهمبرغر */
+  .hamburger-menu {
+    display: block !important; /* تأكدي من وجود كلمة block */
+    background: none;
+    border: none;
+    color: white; /* تأكدي أن اللون ليس أبيضاً (إذا كانت الخلفية بيضاء لن يظهر) */
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10001;
+  }
+}
+body {
+  background-color: #fafafa;
+  color: var(--dark);
+}
 
 /* --- قسم الهيرو العلوي --- */
 .services-hero {
-    height: 400px;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/serv.jpg');
-    background-size: cover;
-    background-position: center;
-    display: flex; align-items: center; justify-content: right;
-    text-align: center; color: white;
-     margin-bottom: 100px;
+  height: 400px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("../images/serv.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  text-align: center;
+  color: white;
+  margin-bottom: 100px;
 }
 /* إزالة الخط الأزرق والتنسيق الافتراضي عن بطاقات الخدمات */
 .service-card {
-    text-decoration: none; /* يزيل الخط الذي تحت النص */
-    color: inherit;        /* يجعل لون النص يتبع اللون الأصلي المحدد للبطاقة بدل الأزرق */
-    display: block;        /* لضمان أن الرابط يأخذ مساحة البطاقة كاملة */
+  text-decoration: none; /* يزيل الخط الذي تحت النص */
+  color: inherit; /* يجعل لون النص يتبع اللون الأصلي المحدد للبطاقة بدل الأزرق */
+  display: block; /* لضمان أن الرابط يأخذ مساحة البطاقة كاملة */
 }
 
 /* التأكد من أن العناوين والفقرات داخل البطاقة لا تتأثر بلون الروابط */
-.service-card h3, 
+.service-card h3,
 .service-card p {
-    text-decoration: none;
+  text-decoration: none;
 }
-.hero-content h1
- {
-    font-size: 3rem;
-    margin-bottom: 10px; 
-    transform: translateX(-70px);
-    }
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  transform: translateX(-70px);
+}
 .services-hero h1 {
   transform: translateX(-70px);
 }
@@ -101,311 +242,263 @@ body {
 
 /* --- شبكة الخدمات --- */
 .container {
-    max-width: 1200px;
-    margin: -50px auto 50px;
-    padding: 0 20px;
-    
+  max-width: 1200px;
+  margin: -50px auto 50px;
+  padding: 0 20px;
 }
 
 .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-    margin-bottom: 300px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 300px;
 }
 
 .service-card {
-    background: var(--white);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    transition: 0.4s;
-    text-align: center;
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: 0.4s;
+  text-align: center;
 }
 
-.service-card:hover { transform: translateY(-10px); }
+.service-card:hover {
+  transform: translateY(-10px);
+}
 
-.service-img { height: 200px; overflow: hidden; }
-.service-img img { width: 100%; height: 100%; object-fit: cover; }
+.service-img {
+  height: 200px;
+  overflow: hidden;
+}
+.service-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-.service-info { padding: 30px 20px; }
+.service-info {
+  padding: 30px 20px;
+}
 .service-info i {
-    font-size: 2rem; color: var(--gold);
-    margin-bottom: 15px; display: block;
+  font-size: 2rem;
+  color: #45364b;
+  margin-bottom: 15px;
+  display: block;
 }
 
-.service-info h3 { margin-bottom: 10px; font-size: 1.3rem; }
-.service-info p { color: #777; font-size: 0.9rem; line-height: 1.6; }
+.service-info h3 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  color: #625069;
+}
+.service-info p {
+  color: #777;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
 
 /* تمييز باقة العروس */
-.service-card.highlight { border: 2px solid var(--gold); }
+.service-card.highlight {
+  border: 2px solid var(--gold);
+}
 
 /* --- قسم تواصلوا معنا --- */
 .contact-section {
-    margin-top: 80px;
-    background: #3a1f2d;
-    color: white;
-    padding: 60px;
-    border-radius: 30px;
-    text-align: center;
-    margin-bottom: 300px;
+  margin-top: 80px;
+  background: #45364b;
+  color: white;
+  padding: 60px;
+  border-radius: 30px;
+  text-align: center;
+  margin-bottom: 300px;
 }
 
-.contact-section h2 { font-size: 2rem; margin-bottom: 15px; }
-.contact-section p { margin-bottom: 30px; opacity: 0.8; }
+.contact-section h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+.contact-section p {
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
 
 .contact-btn {
-    background: #cab7c1;
-    color: white;
-    padding: 15px 40px;
-    text-decoration: none;
-    border-radius: 50px;
-    font-weight: bold;
-    transition: 0.3s;
-    display: inline-block;
+  background: #cab7c1;
+  color: white;
+  padding: 15px 40px;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: 0.3s;
+  display: inline-block;
 }
 
-.contact-btn:hover { background: #fff; color: var(--gold); }
-
-/* ضبط الهيدر ليدعم التوزيع */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 50px;
-    align-items: center;
-}
-
-/* زر الهامبرغر (مخفي في الديسكتوب) */
-.hamburger-menu {
-    display: none;
-    flex-direction: column;
-    cursor: pointer;
-    border: none;
-    background: none;
-    z-index: 2000;
-}
-
-.hamburger-menu .bar {
-    width: 25px;
-    height: 3px;
-    background-color: #fff;
-    margin: 4px 0;
-    transition: 0.4s;
+.contact-btn:hover {
+  background: #fff;
+  color: black;
 }
 
 /* حركة الكروت التفاعلية - إضافة تأثير "اللمعة" */
 .service-card {
-    position: relative;
-    overflow: hidden;
+  position: relative;
+  overflow: hidden;
 }
 
 .service-card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
-    transform: skewX(-25deg);
-    transition: 0.5s;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.5s;
 }
 
 .service-card:hover::after {
-    left: 125%;
+  left: 125%;
 }
 
 /* استجابة الجوال */
 /* ===== كود الجوال الموحد والشامل (استبدلي القديم بهذا) ===== */
 @media (max-width: 768px) {
-    
-    /* 1. ضبط الهيدر وتوزيع العناصر (لوجو يمين - منيو يسار) */
-.navbar {
-        display: flex !important;
-        flex-direction: row !important; /* الترتيب الطبيعي للعربي يبدأ من اليمين */
-        justify-content: space-between !important;
-        align-items: center !important;
-        padding: 0 15px !important;
-        height: 80px !important;
-        width: 100% !important;
-        left: 0 !important;
-        right: 0 !important;
-    }
+  .services-hero {
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("../images/sa.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    justify-content: center !important; /* توسيط المحتوى أفقيًا */
+    text-align: center !important;
+    height: 50vh !important;
+  }
 
-    .navbar nav { display: none; } /* إخفاء المنيو العادي */
+  .hero-content {
+    transform: none !important; /* إلغاء الإزاحة القديمة */
+    right: auto !important;
+    width: 100% !important;
+    padding: 0 20px !important;
+  }
 
-    /* اللوجو في الجوال */
-.logo {
-        position: static !important;
-        transform: none !important;
-        order: 1 !important; /* العنصر الأول في الـ RTL هو اليمين */
-        margin: 0 !important;
-    }
+  .hero-content h1,
+  .services-hero h1,
+  .services-hero p {
+    transform: none !important; /* إزالة الـ translateX */
+    text-align: center !important;
+    margin: 0 auto 10px auto !important;
+  }
 
-.logo img {
-        height: 55px !important; /* حجم مناسب للجوال */
-        display: block !important;
-    }
+  /* 4. ضبط شبكة الخدمات للجوال */
+  .services-grid {
+    grid-template-columns: 1fr !important; /* كرت واحد في الصف */
+    gap: 20px !important;
+    margin-bottom: 100px !important;
+  }
 
-.hamburger-menu {
-        display: flex !important;
-        order: 2 !important; /* العنصر الثاني يذهب لليسار */
-        margin: 0 !important;
-        padding: 10px !important;
-    }
-
-    /* 2. المنيو الجانبي (الإصلاح النهائي للظهور) */
-    .nav-links {
-        display: flex !important;
-        position: fixed !important;
-        top: 0;
-        left: -100% !important; /* مخفي جهة اليسار */
-        width: 75%;
-        height: 100vh;
-        background: #3a1f2d;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: center !important;
-        transition: 0.5s ease-in-out;
-        z-index: 9999 !important;
-        box-shadow: 5px 0 15px rgba(0,0,0,0.5);
-    }
-
-    .nav-links.active {
-        left: 0 !important; /* يظهر عند الضغط */
-    }
-
-    .nav-links a {
-        margin: 15px 0 !important;
-        font-size: 1.3rem !important;
-        color: #fff !important;
-        border: none !important;
-    }
-
-    /* 3. توسيط نصوص الهيرو (خدماتنا المميزة) */
-    .services-hero {
-        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/sa.jpg') !important;
-        background-size: cover !important;
-        background-position: center !important;
-        justify-content: center !important; /* توسيط المحتوى أفقيًا */
-        text-align: center !important;
-        height: 50vh !important;
-    }
-
-    .hero-content {
-        transform: none !important; /* إلغاء الإزاحة القديمة */
-        right: auto !important;
-        width: 100% !important;
-        padding: 0 20px !important;
-    }
-
-    .hero-content h1, 
-    .services-hero h1, 
-    .services-hero p {
-        transform: none !important; /* إزالة الـ translateX */
-        text-align: center !important;
-        margin: 0 auto 10px auto !important;
-    }
-
-    /* 4. ضبط شبكة الخدمات للجوال */
-    .services-grid {
-        grid-template-columns: 1fr !important; /* كرت واحد في الصف */
-        gap: 20px !important;
-        margin-bottom: 100px !important;
-    }
-
-    .contact-section {
-        padding: 40px 20px !important;
-        margin-bottom: 100px !important;
-    }
+  .contact-section {
+    padding: 40px 20px !important;
+    margin-bottom: 100px !important;
+  }
 }
 
-.fade-in { animation: fadeIn 1.2s ease-out; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } 
+.fade-in {
+  animation: fadeIn 1.2s ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .main-footer {
-    background-color: #3a1f2d;
-    color: #f4f4f4;
-    padding: 60px 20px 20px;
-    font-family: 'Cairo', sans-serif;
-    direction: rtl;
+  background-color: #45364b;
+  color: #f4f4f4;
+  padding: 60px 20px 20px;
+  font-family: "Cairo", sans-serif;
+  direction: rtl;
 }
 
 .footer-container {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    max-width: 1200px;
-    margin: auto;
-    gap: 30px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
 }
 
-/* أعمدة الفوتر */
 .footer-column {
-    flex: 1;
-    min-width: 250px;
-    margin-bottom: 20px;
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 20px;
 }
 
 .footer-logo {
-    color: #d4af37; /* لون ذهبي */
-    font-size: 24px;
-    margin-bottom: 15px;
+  color: #ffffff;
+  font-size: 24px;
+  margin-bottom: 15px;
 }
 
 .footer-description {
-    line-height: 1.8;
-    color: #cccccc;
+  line-height: 1.8;
+  color: #cccccc;
 }
 
 .footer-column h4 {
-    color: #ffffff;
-    border-bottom: 2px solid #d4af37;
-    display: inline-block;
-    padding-bottom: 8px;
-    margin-bottom: 20px;
+  color: #ffffff;
+  border-bottom: 2px solid #8c93a8;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
 }
 
-/* القوائم والروابط */
 .footer-column ul {
-    list-style: none;
-    padding: 0;
+  list-style: none;
+  padding: 0;
 }
 
 .footer-column ul li {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .footer-column ul li a {
-    color: #cccccc;
-    text-decoration: none;
-    transition: color 0.3s ease;
+  color: #cccccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .footer-column ul li a:hover {
-    color: #d4af37;
+  color: #8c93a8;
 }
 
-/* القسم السفلي (حقوق النشر) */
 .footer-bottom {
-    text-align: center;
-    margin-top: 40px;
+  text-align: center;
+  margin-top: 40px;
 }
 
 .footer-bottom hr {
-    border: 0;
-    border-top: 1px solid #333333;
-    margin-bottom: 20px;
+  border: 0;
+  border-top: 1px solid #333333;
+  margin-bottom: 20px;
 }
 
 .footer-bottom p {
-    color: #777777;
-    font-size: 14px;
+  color: #777777;
+  font-size: 14px;
 }
 
-/* أيقونات التواصل الاجتماعي (اختياري) */
 .social-links a {
-    color: #d4af37;
-    font-size: 20px;
-    margin-left: 15px;
-    text-decoration: none;
+  color: #d4af37;
+  font-size: 20px;
+  margin-left: 15px;
+  text-decoration: none;
 }

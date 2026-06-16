@@ -1,81 +1,3 @@
-// document.addEventListener("DOMContentLoaded", () => {
-//   const slides = document.querySelectorAll(".hero-slide");
-//   const dots = document.querySelectorAll(".dot");
-//   const prevBtn = document.querySelector(".prev-arrow");
-//   const nextBtn = document.querySelector(".next-arrow");
-//   let currentIndex = 0;
-//   let arrowsVisible = false;
-
-//   // مفتاح جديد للتحكم بالحركة التلقائية
-//   let isAutoPlaying = true;
-
-//   function updateUI(index) {
-//     slides.forEach((slide, i) => {
-//       slide.classList.toggle("active", i === index);
-//       if (dots[i]) dots[i].classList.toggle("active", i === index);
-//     });
-
-//     if (index >= 1) arrowsVisible = true;
-//     if (arrowsVisible) {
-//       prevBtn.style.display = "flex";
-//       nextBtn.style.display = "flex";
-//     }
-//   }
-
-//   function nextSlide() {
-//     currentIndex = (currentIndex + 1) % slides.length;
-//     updateUI(currentIndex);
-//   }
-
-//   // تشغيل الحركة التلقائية
-//   let slideInterval = setInterval(() => {
-//     if (isAutoPlaying) nextSlide();
-//   }, 4000);
-
-//   // دالة لإيقاف الحركة نهائياً
-//   const stopAutoPlay = () => {
-//     if (isAutoPlaying) {
-//       clearInterval(slideInterval);
-//       isAutoPlaying = false; // تثبيت الحالة للإيقاف
-//     }
-//   };
-
-//   // التحكم بالأسهم (عند الضغط، يتم إيقاف الحركة للأبد)
-//   nextBtn.addEventListener("click", () => {
-//     stopAutoPlay();
-//     nextSlide();
-//   });
-
-//   prevBtn.addEventListener("click", () => {
-//     stopAutoPlay();
-//     currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-//     updateUI(currentIndex);
-//   });
-
-//   // اختياري: إذا أردتِ إيقاف الحركة أيضاً عند الضغط على الأشرطة
-//   dots.forEach((dot, index) => {
-//     dot.addEventListener("click", () => {
-//       stopAutoPlay();
-//       currentIndex = index;
-//       updateUI(currentIndex);
-//     });
-//   });
-// });
-// window.addEventListener("scroll", () => {
-//   const banner = document.querySelector(".promo-banner");
-//   const navbar = document.querySelector(".navbar");
-//   const logoImg = document.querySelector(".logo img");
-
-//   if (window.scrollY > 50) {
-//     banner.style.display = "none"; // إخفاء الشريط
-//     navbar.style.top = "0";
-//     logoImg.style.height = "60px"; // تصغير اللوجو قليلاً عند النزول
-//   } else {
-//     banner.style.display = "block"; // إظهار الشريط عند العودة للأعلى
-//     navbar.style.top = "0";
-//     logoImg.style.height = "80px"; // إرجاع حجم اللوجو
-//   }
-// });
 window.addEventListener("scroll", function () {
   var navbar = document.querySelector(".navbar-inside");
   if (window.scrollY > 50) {
@@ -219,17 +141,14 @@ function revealSections() {
 // تفعيل الدالة عند التمرير
 window.addEventListener("scroll", revealSections);
 
-// تفعيلها مرة عند تحميل الصفحة للتأكد من ظهور ما هو في أول الشاشة
-revealSections();
-const hamburger = document.querySelector(".hamburger-menu");
-const navLinks = document.querySelector(".nav-links");
-
-hamburger.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
-  hamburger.classList.toggle("active");
-});
-const closeBtn = document.querySelector(".close-menu");
-closeBtn.addEventListener("click", () => {
-  navLinks.classList.remove("active");
-  hamburger.classList.remove("active");
+function topFunction() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+window.addEventListener("scroll", function () {
+  const backToTopBtn = document.getElementById("backToTopBtn");
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.add("show");
+  } else {
+    backToTopBtn.classList.remove("show");
+  }
 });

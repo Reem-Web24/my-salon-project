@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>من نحن | صالون الريم بيوتي</title>
-    <link rel="stylesheet" href="css" />
+    <link rel="stylesheet" href="../css/whosty.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
@@ -32,25 +32,25 @@
   </head>
 
   <body>
-    <header class="navbar">
+    <header class="navbar-inside">
       <div class="logo">
-        <img src="images/logoo.png" alt="Alecen Beauty Logo" />
+        <a href="index.html"
+          ><img src="../images/logo.png" style="height: 60px"
+        /></a>
       </div>
 
-      <nav class="nav-links">
-        <a href="index.html">الرئيسية</a>
-        <a href="serv.html">الخدمات</a>
-        <a href="call.html">احجز</a>
-      </nav>
+      <button class="hamburger-menu" id="hamburger">☰</button>
 
-      <button class="hamburger-menu" id="hamburger">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
+      <nav class="nav-links">
+        <button class="close-menu" id="close-hamburger">&times;</button>
+        <a href="../index.html">الرئيسية</a>
+        <a href="serv.html">الخدمات</a>
+        <a href="who.html">من نحن</a>
+        <a href="call.html">تواصل معنا</a>
+      </nav>
     </header>
 
-    <header class="hero-header">
+    <section class="hero-section">
       <div class="hero-overlay">
         <div class="hero-text">
           <span class="sub-title">أهلاً بكِ في عالم الأناقة</span>
@@ -61,12 +61,12 @@
           </p>
         </div>
       </div>
-    </header>
+    </section>
 
     <section class="about-section">
       <div class="container">
         <div class="about-grid">
-          <div class="about-card main-info">
+          <div class="about-card main-info reveal-box">
             <div class="card-icon">🌸</div>
             <h2>قصتنا</h2>
             <p>
@@ -76,7 +76,7 @@
             </p>
           </div>
 
-          <div class="about-card purple-gradient">
+          <div class="about-card purple-gradient reveal-box">
             <div class="card-icon">🌸</div>
             <h2>رؤيتنا</h2>
             <p>
@@ -85,7 +85,7 @@
             </p>
           </div>
 
-          <div class="about-card gold-border">
+          <div class="about-card gold-border reveal-box">
             <div class="card-icon">🌸</div>
             <h2>أهدافنا</h2>
             <ul class="goals-list">
@@ -100,15 +100,15 @@
 
     <section class="stats-bar">
       <div class="container">
-        <div class="stat-item">
+        <div class="stat-item reveal-box">
           <h3 class="counter" data-target="5000">0</h3>
           <p>عميلة سعيدة</p>
         </div>
-        <div class="stat-item">
+        <div class="stat-item reveal-box">
           <h3 class="counter" data-target="10">0</h3>
           <p>سنوات خبرة</p>
         </div>
-        <div class="stat-item">
+        <div class="stat-item reveal-box">
           <h3 class="counter" data-target="20">0</h3>
           <p>خبيرات تجميل</p>
         </div>
@@ -122,7 +122,7 @@
           <p>نقدم لكِ عناية فائقة تجمع بين العلم والفن</p>
         </div>
         <div class="services-mini-grid">
-          <div class="service-mini-card">
+          <div class="service-mini-card reveal-box">
             <div class="icon-circle">🥇</div>
             <h4>الجودة</h4>
             <p>
@@ -130,7 +130,7 @@
               منتجات أصلية وآمنة مختارة بعناية.
             </p>
           </div>
-          <div class="service-mini-card">
+          <div class="service-mini-card reveal-box">
             <div class="icon-circle">⭐</div>
             <h4>الاحترافية</h4>
             <p>
@@ -138,7 +138,7 @@
               العالمية.
             </p>
           </div>
-          <div class="service-mini-card">
+          <div class="service-mini-card reveal-box">
             <div class="icon-circle">💆‍♀️</div>
             <h4>العناية والراحة</h4>
             <p>
@@ -163,7 +163,31 @@
       </div>
     </section>
 
-    <footer class="main-footer">
+    <footer class="main-footer reveal">
+      <div class="footer-container">
+        <div class="footer-column about-column">
+          <h2 class="footer-logo">صالون الريم بيوتي</h2>
+          <p class="footer-description">
+            جمالك هو تخصصنا، نجمع بين الخبرة والفخامة لنقدم لكِ أفضل خدمات
+            التجميل بأعلى المعايير العالمية.
+          </p>
+        </div>
+        <div class="footer-column links-column">
+          <h4>روابط هامة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="Html/serv.html">قائمة الخدمات</a></li>
+            <li><a href="#">العروض الحصرية</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+          </ul>
+        </div>
+        <div class="footer-column contact-column">
+          <h4>تواصلوا معنا</h4>
+          <p>📍 المملكة العربية السعودية، الرياض</p>
+          <p>📞 05xxxxxxxx</p>
+          <p>✉️ info@alreem-beauty.com</p>
+        </div>
+      </div>
       <div class="footer-bottom">
         <hr />
         <p>جميع الحقوق محفوظة لصالون الريم بيوتي &copy; 2026</p>
@@ -172,6 +196,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        // 1. منطق العدادات (Stats)
         const counters = document.querySelectorAll(".counter");
         const speed = 200;
 
@@ -189,11 +214,11 @@
                 counter.innerText = target + "+";
               }
             };
-            counter.classList.add("reveal");
             updateCount();
           });
         };
 
+        // 2. منطق الـ Testimonials (آراء العملاء)
         const testimonials = [
           {
             text: '"تجربة استثنائية! الديكور مريح جداً والتعامل راقي."',
@@ -212,78 +237,75 @@
         const textEl = document.getElementById("testimonial-text");
         const authorEl = document.getElementById("testimonial-author");
 
-        setInterval(() => {
-          currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-          textEl.style.opacity = 0;
-          setTimeout(() => {
-            textEl.innerText = testimonials[currentTestimonial].text;
-            authorEl.innerText = testimonials[currentTestimonial].author;
-            textEl.style.opacity = 1;
-          }, 500);
-        }, 5000);
+        if (textEl) {
+          setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            textEl.style.opacity = 0;
+            setTimeout(() => {
+              textEl.innerText = testimonials[currentTestimonial].text;
+              authorEl.innerText = testimonials[currentTestimonial].author;
+              textEl.style.opacity = 1;
+            }, 500);
+          }, 5000);
+        }
 
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                if (entry.target.classList.contains("stats-bar")) {
-                  startCounters();
-                } else {
-                  entry.target.classList.add("reveal");
-                }
-              }
-            });
-          },
-          { threshold: 0.5 },
-        );
+        // 3. المنيو (القائمة الجانبية - تفتح من اليسار)
+        // المنيو والتحكم بإخفاء الأيقونات
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.querySelector(".nav-links");
+        const closeBtn = document.getElementById("close-hamburger");
 
-        observer.observe(document.querySelector(".stats-bar"));
-        document
-          .querySelectorAll(".service-mini-card")
-          .forEach((card) => observer.observe(card));
-      });
-      const hamburger = document.querySelector(".hamburger-menu");
-      const navLinks = document.querySelector(".nav-links");
-
-      if (hamburger) {
+        // دالة الفتح
         hamburger.addEventListener("click", () => {
-          hamburger.classList.toggle("active");
-          navLinks.classList.toggle("active");
-
-          if (navigator.vibrate) navigator.vibrate(30);
+          navLinks.classList.add("active");
+          // إخفاء أيقونة المنيو عند الفتح
+          hamburger.style.display = "none";
         });
-      }
 
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-          hamburger.classList.remove("active");
+        // دالة الإغلاق
+        closeBtn.addEventListener("click", () => {
           navLinks.classList.remove("active");
+          // إرجاع أيقونة المنيو عند الإغلاق
+          hamburger.style.display = "block";
         });
-      });
 
-      document.querySelectorAll("button, .about-card, a").forEach((element) => {
-        element.addEventListener("click", () => {
-          if (navigator.vibrate) navigator.vibrate(20);
-        });
-      });
-      document.addEventListener("DOMContentLoaded", () => {
-        const revealBoxes = document.querySelectorAll(".reveal-box");
-
-        const boxObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry, index) => {
-              if (entry.isIntersecting) {
-                setTimeout(() => {
-                  entry.target.classList.add("active");
-                }, index * 200);
-                boxObserver.unobserve(entry.target);
-              }
+        // 4. الاهتزاز عند اللمس
+        document
+          .querySelectorAll("button, .about-card, a")
+          .forEach((element) => {
+            element.addEventListener("click", () => {
+              if (navigator.vibrate) navigator.vibrate(20);
             });
-          },
-          { threshold: 0.2 },
-        );
+          });
 
-        revealBoxes.forEach((box) => boxObserver.observe(box));
+        // 5. الـ Intersection Observer (للظهور التلقائي والعدادات)
+        // 5. الـ Intersection Observer الموحد
+        const observerOptions = { threshold: 0.1 };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (entry.target.classList.contains("stats-bar")) {
+                // 1. نشغل العدادات
+                startCounters();
+                // 2. نجعل الأرقام تظهر (نضيف كلاس active لكل h3 داخل الـ stats-bar)
+                const counters = entry.target.querySelectorAll("h3");
+                counters.forEach((c) => c.classList.add("active"));
+              } else {
+                // لباقي العناصر
+                entry.target.classList.add("active");
+              }
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        // ربط العناصر بالمراقب
+        document
+          .querySelectorAll(".reveal-box, .service-mini-card")
+          .forEach((el) => observer.observe(el));
+        const statsBar = document.querySelector(".stats-bar");
+        if (statsBar) observer.observe(statsBar);
       });
     </script>
   </body>

@@ -9,6 +9,10 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
   </head>
   <body>
     <section class="hero-section reveal">
@@ -34,9 +38,9 @@
           <button class="close-menu">×</button>
 
           <a href="index.html">الرئيسية</a>
-          <a href="who.html">من نحن</a>
-          <a href="serv.html">الخدمات</a>
-          <a href="call.html">احجز الآن</a>
+          <a href="Html/who.html">من نحن</a>
+          <a href="Html/serv.html">الخدمات</a>
+          <a href="Html/call.html">احجز الآن</a>
         </nav>
       </header>
 
@@ -51,7 +55,7 @@
           تجميل استثنائية تجمع بين <br />الفخامة والعناية
         </h1>
         <p>تصفحي خدماتنا الان</p>
-        <a href="call.html" class="hero-btn"> الخدمات</a>
+        <a href="Html/serv.html" class="hero-btn"> الخدمات</a>
       </div>
     </section>
 
@@ -67,7 +71,7 @@
             data-images='["images/hair.jpg", "images/hair2.jpg", "images/hair3.jpg"]'
           />
           <div class="service-name">قسم الشعر</div>
-          <a href="serv.html" class="more-btn">المزيد</a>
+          <a href="Html/serv.html" class="more-btn">المزيد</a>
         </div>
         <div class="service-card">
           <img
@@ -77,7 +81,7 @@
             data-images='["images/nails.jpg", "images/nails2.jpg", "images/nails3.jpg"]'
           />
           <div class="service-name">العناية بالاظافر</div>
-          <a href="serv.html" class="more-btn">المزيد</a>
+          <a href="Html/serv.html" class="more-btn">المزيد</a>
         </div>
         <div class="service-card">
           <img
@@ -87,7 +91,7 @@
             data-images='["images/care.jpg", "images/care2.jpg", "images/care3.jpg"]'
           />
           <div class="service-name">العناية باليد والارجل</div>
-          <a href="serv.html" class="more-btn">المزيد</a>
+          <a href="Html/serv.html" class="more-btn">المزيد</a>
         </div>
         <div class="service-card">
           <img
@@ -97,7 +101,7 @@
             data-images='["images/child.jpg", "images/child2.jpg", "images/child3.jpg"]'
           />
           <div class="service-name">قسم الاطفال</div>
-          <a href="serv.html" class="more-btn">المزيد</a>
+          <a href="Html/serv.html" class="more-btn">المزيد</a>
         </div>
         <div class="service-card">
           <img
@@ -107,7 +111,7 @@
             data-images='["images/makeup.jpg", "images/makeup2.jpg", "images/makeup3.jpg"]'
           />
           <div class="service-name">قسم المكياج</div>
-          <a href="serv.html" class="more-btn">المزيد</a>
+          <a href="Html/serv.html" class="more-btn">المزيد</a>
         </div>
         <div class="service-card">
           <img
@@ -117,7 +121,7 @@
             data-images='["images/massage.jpg", "images/massage2.jpg", "images/massage3.jpg"]'
           />
           <div class="service-name">قسم المساج</div>
-          <a href="serv.html" class="more-btn">المزيد</a>
+          <a href="Html/serv.html" class="more-btn">المزيد</a>
         </div>
       </div>
     </section>
@@ -222,8 +226,8 @@
         <div class="footer-column links-column">
           <h4>روابط هامة</h4>
           <ul>
-            <li><a href="#">الرئيسية</a></li>
-            <li><a href="#">قائمة الخدمات</a></li>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="Html/serv.html">قائمة الخدمات</a></li>
             <li><a href="#">العروض الحصرية</a></li>
             <li><a href="#">سياسة الخصوصية</a></li>
           </ul>
@@ -240,7 +244,18 @@
         <p>جميع الحقوق محفوظة لصالون الريم بيوتي &copy; 2026</p>
       </div>
     </footer>
+    <a href="https://wa.me/9665XXXXXXXX" class="whatsapp-float" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
 
+    <button
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      class="back-to-top"
+      id="backToTopBtn"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    <script src="js/all.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>
