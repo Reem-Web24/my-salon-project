@@ -35,19 +35,23 @@
     <header class="navbar-inside">
       <div class="logo">
         <a href="index.html"
-          ><img src="../images/logo.png" style="height: 60px"
+          ><img src="../images/logo.png" alt="الريم بيوتي"
         /></a>
       </div>
 
-      <button class="hamburger-menu" id="hamburger">☰</button>
+      <button class="hamburger-menu" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
 
-      <nav class="nav-links">
+      <div class="nav-links">
         <button class="close-menu" id="close-hamburger">&times;</button>
         <a href="../index.html">الرئيسية</a>
-        <a href="serv.html">الخدمات</a>
-        <a href="who.html">من نحن</a>
-        <a href="call.html">تواصل معنا</a>
-      </nav>
+        <a href="../Html/serv.html">الخدمات</a>
+        <a href="../Html/who.html">من نحن</a>
+        <a href="../Html/call.html">تواصل معنا</a>
+      </div>
     </header>
 
     <section class="hero-section">
@@ -249,26 +253,6 @@
           }, 5000);
         }
 
-        // 3. المنيو (القائمة الجانبية - تفتح من اليسار)
-        // المنيو والتحكم بإخفاء الأيقونات
-        const hamburger = document.getElementById("hamburger");
-        const navLinks = document.querySelector(".nav-links");
-        const closeBtn = document.getElementById("close-hamburger");
-
-        // دالة الفتح
-        hamburger.addEventListener("click", () => {
-          navLinks.classList.add("active");
-          // إخفاء أيقونة المنيو عند الفتح
-          hamburger.style.display = "none";
-        });
-
-        // دالة الإغلاق
-        closeBtn.addEventListener("click", () => {
-          navLinks.classList.remove("active");
-          // إرجاع أيقونة المنيو عند الإغلاق
-          hamburger.style.display = "block";
-        });
-
         // 4. الاهتزاز عند اللمس
         document
           .querySelectorAll("button, .about-card, a")
@@ -306,6 +290,27 @@
           .forEach((el) => observer.observe(el));
         const statsBar = document.querySelector(".stats-bar");
         if (statsBar) observer.observe(statsBar);
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const hamburger = document.getElementById("hamburger");
+        const closeBtn = document.getElementById("close-hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", () => {
+          navLinks.classList.add("active");
+        });
+
+        const closeFunction = () => {
+          navLinks.classList.remove("active");
+        };
+
+        closeBtn.addEventListener("click", closeFunction);
+
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.addEventListener("click", closeFunction);
+        });
       });
     </script>
   </body>

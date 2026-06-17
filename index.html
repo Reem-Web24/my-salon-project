@@ -25,23 +25,24 @@
 
       <header class="navbar-inside">
         <div class="logo">
-          <img src="images/logo.png" alt="الريم بيوتي" />
+          <a href="index.html"
+            ><img src="images/logo.png" alt="الريم بيوتي"
+          /></a>
         </div>
 
-        <button class="hamburger-menu">
+        <button class="hamburger-menu" id="hamburger">
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
         </button>
 
-        <nav class="nav-links">
-          <button class="close-menu">×</button>
-
+        <div class="nav-links">
+          <button class="close-menu" id="close-hamburger">&times;</button>
           <a href="index.html">الرئيسية</a>
-          <a href="Html/who.html">من نحن</a>
           <a href="Html/serv.html">الخدمات</a>
-          <a href="Html/call.html">احجز الآن</a>
-        </nav>
+          <a href="Html/who.html">من نحن</a>
+          <a href="Html/call.html">تواصل معنا</a>
+        </div>
       </header>
 
       <div class="hero-content">
@@ -255,7 +256,28 @@
     >
       <i class="fas fa-arrow-up"></i>
     </button>
-    <script src="js/all.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const hamburger = document.getElementById("hamburger");
+        const closeBtn = document.getElementById("close-hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", () => {
+          navLinks.classList.add("active");
+        });
+
+        const closeFunction = () => {
+          navLinks.classList.remove("active");
+        };
+
+        closeBtn.addEventListener("click", closeFunction);
+
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+          link.addEventListener("click", closeFunction);
+        });
+      });
+    </script>
+    <!-- <script src="js/all.js"></script> -->
     <script src="js/script.js"></script>
   </body>
 </html>

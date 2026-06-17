@@ -47,7 +47,7 @@
   <body>
     <button id="backToTop" title="العودة للأعلى">↑</button>
 
-    <header class="navbar-inside" id="main-nav">
+    <header class="navbar-inside">
       <div class="logo">
         <a href="index.html"
           ><img src="../images/logo.png" alt="الريم بيوتي"
@@ -263,31 +263,25 @@
 
         cards.forEach((card) => observer.observe(card));
       });
+    </script>
+    <script>
       document.addEventListener("DOMContentLoaded", function () {
         const hamburger = document.getElementById("hamburger");
         const closeBtn = document.getElementById("close-hamburger");
         const navLinks = document.querySelector(".nav-links");
-        const body = document.body;
 
-        // فتح المنيو
-        if (hamburger) {
-          hamburger.addEventListener("click", () => {
-            navLinks.classList.add("active");
-            body.style.overflow = "hidden"; // منع التمرير
-          });
-        }
+        hamburger.addEventListener("click", () => {
+          navLinks.classList.add("active");
+        });
 
-        // إغلاق المنيو
-        const closeMenu = () => {
+        const closeFunction = () => {
           navLinks.classList.remove("active");
-          body.style.overflow = "auto";
         };
 
-        if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+        closeBtn.addEventListener("click", closeFunction);
 
-        // إغلاق عند الضغط على أي رابط
         document.querySelectorAll(".nav-links a").forEach((link) => {
-          link.addEventListener("click", closeMenu);
+          link.addEventListener("click", closeFunction);
         });
       });
     </script>

@@ -12,25 +12,33 @@
   font-family: "Tajawal", sans-serif;
 }
 
-/* إخفاء الزر في الشاشات الكبيرة */
-.close-menu {
-  display: none;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2.5rem;
-  cursor: pointer;
+/* النافبار الأساسي */
+.navbar-inside {
   position: absolute;
-  top: 15px;
-  left: 20px;
-  z-index: 10005;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 5%;
+}
+
+.logo img {
+  height: 60px;
+}
+.logo {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .nav-links {
   display: flex;
   gap: 30px;
   margin-right: auto;
-  margin-left: 0;
 }
 .nav-links a {
   color: #fff;
@@ -41,6 +49,7 @@
   padding-bottom: 5px;
   transition: 0.3s;
 }
+
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -48,151 +57,84 @@
   right: 0;
   width: 0;
   height: 2px;
-  background-color: #8c93a8;
+  background-color: #8c93a8; /* لون الشريط (يمكنك تغييره) */
   transition: width 0.3s ease;
 }
+
 .nav-links a:hover::after {
   width: 100%;
 }
-/* النافبار الأساسي */
-/* تنسيقات النافبار والهمبرغر */
-.navbar-inside {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 5%;
-  z-index: 1000;
-}
 
 .hamburger-menu {
-  display: none; /* مخفي في الشاشات الكبيرة */
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2rem;
+  display: none;
+  flex-direction: column;
   cursor: pointer;
-  z-index: 10001;
+  border: none;
+  background: none;
 }
-
 .hamburger-menu .bar {
-  display: block;
   width: 25px;
   height: 3px;
-  margin: 5px auto;
-  background-color: white;
+  background-color: #fff;
+  margin: 4px 0;
 }
 
-.nav-links {
-  display: flex;
-  gap: 30px;
+.close-menu {
+  display: none;
 }
 
-/* تنسيق الموبايل */
+.hero-btn {
+  display: inline-block;
+  padding: 15px 40px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* التعديل المهم للجوال */
 @media (max-width: 768px) {
   .hamburger-menu {
-    display: block !important;
+    display: flex;
+    position: absolute;
+    left: 20px;
   }
 
   .nav-links {
-    display: none;
-    flex-direction: column;
+    display: flex;
     position: fixed;
     top: 0;
-    right: -100%; /* القائمة مخفية تماماً خارج الشاشة من جهة اليمين */
-    width: 80%;
+    left: -100%;
+    width: 75%;
     height: 100vh;
-    background: #45364b;
-    padding-top: 80px;
-    transition: 0.4s ease-in-out;
+    background: #3a1f2d;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
     z-index: 9999;
   }
-
   .nav-links.active {
-    display: flex !important;
-    right: 0 !important; /* القائمة تدخل من اليمين وتستقر عند 0 */
+    left: 0;
   }
-
   .close-menu {
-    display: block !important;
-    position: absolute;
-    top: 20px;
-    left: 20px; /* الزر يكون جهة اليسار داخل القائمة لسهولة الضغط */
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2.5rem;
-  }
-}
-
-/* حل مشكلة كبر اللوجو ونقطة العرض */
-.logo {
-  position: absolute; /* يظل اللوجو في مكانه */
-  right: 5%;
-}
-.logo img {
-  height: 60px; /* تحكمي في الحجم من هنا فقط */
-  width: auto;
-  display: block;
-}
-@media (max-width: 768px) {
-  /* جعل اللوجو في مكانه الطبيعي */
-  .logo {
-    position: static !important;
-  }
-
-  /* إعداد المنيو ليتحرك من اليمين (RTL) */
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    right: -100%; /* يبدأ من خارج الشاشة من جهة اليمين */
-    width: 80%;
-    height: 100vh;
-    background: #45364b;
-    padding-top: 80px;
-    transition: 0.5s ease-in-out;
-    z-index: 10000;
-  }
-
-  /* الحالة عند الفتح */
-  .nav-links.active {
-    display: flex !important;
-    right: 0 !important; /* يظهر من جهة اليمين */
-  }
-
-  /* تنسيق الروابط داخل المنيو */
-  .nav-links a {
-    padding: 20px;
-    font-size: 1.4rem;
-    color: white;
-    text-align: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .close-menu {
-    display: block !important;
+    display: block;
     position: absolute;
     top: 20px;
     left: 20px;
-    font-size: 2rem;
-    color: white;
-  }
-}
-@media (max-width: 768px) {
-  /* إظهار زر الهمبرغر */
-  .hamburger-menu {
-    display: block !important; /* تأكدي من وجود كلمة block */
+    font-size: 2.5rem;
+    color: #fff;
     background: none;
     border: none;
-    color: white; /* تأكدي أن اللون ليس أبيضاً (إذا كانت الخلفية بيضاء لن يظهر) */
-    font-size: 2rem;
-    cursor: pointer;
-    z-index: 10001;
+  }
+
+  .logo {
+    position: static;
+    transform: none;
+  }
+  .nav-links a {
+    margin: 15px 0;
+    font-size: 1.5rem;
   }
 }
 body {
