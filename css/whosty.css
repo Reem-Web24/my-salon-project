@@ -60,7 +60,7 @@ body {
   right: 0;
   width: 0;
   height: 2px;
-  background-color: #8c93a8; /* لون الشريط (يمكنك تغييره) */
+  background-color: #8c93a8;
   transition: width 0.3s ease;
 }
 
@@ -95,7 +95,6 @@ body {
   border-radius: 5px;
 }
 
-/* التعديل المهم للجوال */
 @media (max-width: 768px) {
   .hamburger-menu {
     display: flex;
@@ -157,7 +156,7 @@ body {
   justify-content: center;
 }
 
-/* 1. العدادات */
+/*  العدادات */
 .stat-item h3 {
   opacity: 0;
   transform: translateY(10px);
@@ -170,7 +169,7 @@ body {
   transform: translateY(0);
 }
 
-/* 2. الـ Reveal Box */
+/*Reveal Box */
 .reveal-box {
   opacity: 0;
   transform: translateY(30px);
@@ -181,7 +180,7 @@ body {
   transform: translateY(0);
 }
 
-/* 3. الكاردات */
+/*الكاردات */
 .service-mini-card {
   opacity: 0;
   transform: scale(0.9);
@@ -197,7 +196,7 @@ body {
   }
 }
 
-/* الهيدر الكبير (Hero Section) */
+/* الهيدر الكبير  */
 .hero-header {
   height: 90vh; /* طول الهيدر */
   background: url("../images/call.jpg") no-repeat center center / cover;
@@ -224,7 +223,7 @@ body {
   position: relative;
   z-index: 10;
   padding: 80px 20px;
-  margin-top: -100px; /* سحب السكشن للأعلى قليلاً ليتداخل مع الهيرو */
+  margin-top: -100px;
 }
 
 .container {
@@ -265,7 +264,6 @@ body {
   font-size: 1.8rem;
 }
 
-/* تنسيق خاص لبطاقة الرؤية */
 .purple-gradient {
   background: linear-gradient(135deg, #45364b, #45364b);
   color: #fff;
@@ -294,11 +292,8 @@ body {
   color: #efe5c3;
   font-weight: bold;
 }
-/* شاشات الجوال */
-@media (max-width: 768px) {
-  /* ضبط الهيدر في الجوال */
 
-  /* تعديلات باقي الصفحة للجوال */
+@media (max-width: 768px) {
   .hero-text h1 {
     font-size: 2.2rem !important;
   }

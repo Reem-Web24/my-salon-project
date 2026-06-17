@@ -10,7 +10,7 @@
   position: fixed;
   bottom: 20px;
   left: 20px;
-  background-color: #25d366; /* لون الواتساب المميز */
+  background-color: #25d366;
   color: white;
   width: 60px;
   height: 60px;
@@ -33,7 +33,7 @@
 .back-to-top {
   position: fixed;
   bottom: 20px;
-  right: 20px; /* السهم في اليمين */
+  right: 20px;
   width: 50px;
   height: 50px;
   background: #5f4d67;
@@ -54,18 +54,35 @@
   visibility: visible;
 }
 .reveal {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(50px);
   transition: all 0.8s ease-out;
 }
+@media (max-width: 768px) {
+  .hero-content {
+    position: relative !important;
+    z-index: 10 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
 
-/* الكلاس الذي سنضيفه بالجافاسكريبت لجعل القسم يظهر */
+  .hero-btn {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-top: 20px !important;
+    z-index: 20 !important;
+    position: relative !important;
+  }
+}
+
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 /* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظالمنيو والنافبار ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
-/* التنسيق العام */
+
 * {
   margin: 0;
   padding: 0;
@@ -73,7 +90,36 @@
   font-family: "Cairo", sans-serif;
 }
 
-/* النافبار الأساسي */
+.mobile-logo-hero {
+  display: none;
+}
+@media (max-width: 768px) {
+  .hero-content .hero-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    margin-top: 20px !important;
+    padding: 12px 30px !important;
+    z-index: 10 !important;
+    position: relative !important;
+  }
+
+  .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-logo-hero {
+    display: block !important;
+    width: 250px;
+    margin: 0 auto 20px auto;
+    height: auto;
+  }
+}
+
 .navbar-inside {
   position: absolute;
   top: 0;
@@ -118,7 +164,7 @@
   right: 0;
   width: 0;
   height: 2px;
-  background-color: #8c93a8; /* لون الشريط (يمكنك تغييره) */
+  background-color: #8c93a8;
   transition: width 0.3s ease;
 }
 
@@ -153,7 +199,6 @@
   border-radius: 5px;
 }
 
-/* التعديل المهم للجوال */
 @media (max-width: 768px) {
   .hamburger-menu {
     display: flex;
@@ -219,8 +264,8 @@ section,
 }
 .hero-content {
   z-index: 2;
-  text-align: right; /* النص لليمين في اللابتوب */
-  align-items: flex-start; /* المحاذاة لليمين */
+  text-align: right;
+  align-items: flex-start;
   color: #fff;
   padding-right: 5%;
 }
@@ -242,7 +287,7 @@ section,
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
-  z-index: 1; /* يجب أن تكون الخلفية أبعد (z-index: 0 أو أقل) */
+  z-index: 1;
 }
 
 .hero-content {
@@ -295,12 +340,10 @@ section,
   z-index: 1;
 }
 
-/* إخفاء صورة الجوال في الكمبيوتر */
 .mobile-only {
   display: none;
 }
 
-/* إخفاء اللوقو في الكمبيوتر */
 .mobile-logo-hero {
   display: none;
 }
@@ -314,7 +357,7 @@ section,
     transform: translateY(0);
   }
 }
-/* تنسيق اللوقو للجوال فقط */
+
 @media (max-width: 768px) {
   .hero-btn {
     border-radius: 8px !important;
@@ -322,7 +365,7 @@ section,
   }
 
   .hero-content h1 {
-    font-size: 1.8rem !important; /* حجم مناسب للجوال */
+    font-size: 1.8rem !important;
     line-height: 1.4;
   }
 
@@ -332,7 +375,7 @@ section,
   }
   .hero-btn {
     opacity: 0;
-    animation: fadeInUp 1s forwards 0.6s; /* يتأخر 0.6 ثانية */
+    animation: fadeInUp 1s forwards 0.6s;
   }
 
   .desktop-only {
@@ -342,7 +385,7 @@ section,
     height: 100vh !important;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* توسيط المحتوى */
+    justify-content: center;
     align-items: center;
   }
   .mobile-only {
@@ -352,12 +395,12 @@ section,
     object-fit: cover;
   }
   .hero-content {
-    text-align: center !important; /* النص في المنتصف للجوال */
+    text-align: center !important;
     align-items: center !important;
-    padding-right: 0 !important; /* إزالة المسافة اليمينية */
+    padding-right: 0 !important;
   }
 }
-/* نهايه النافبار  */
+
 /* ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ */
 /* من نحن*/
 .beauty-hero {
@@ -425,30 +468,30 @@ section,
 }
 @media (max-width: 768px) {
   .main-layout {
-    flex-direction: column; /* تغيير الاتجاه من صف إلى عمود */
+    flex-direction: column;
   }
 
   .left-side {
-    order: 2; /* النص سيكون في الأسفل */
+    order: 2;
     flex: 0 0 100%;
     max-width: 100%;
     padding: 30px 20px;
   }
 
   .right-side {
-    order: 1; /* الصورة ستكون في الأعلى */
+    order: 1;
     flex: 0 0 100%;
     max-width: 100%;
-    height: 300px; /* يمكنكِ التحكم في ارتفاع الصورة هنا */
+    height: 300px;
   }
 
   .sub-headline {
-    font-size: 1.8rem; /* تصغير حجم الخط قليلاً ليناسب الجوال */
+    font-size: 1.8rem;
   }
 
   .description {
     font-size: 1.1rem;
-    max-width: 100%; /* النص يأخذ كامل عرض الشاشة */
+    max-width: 100%;
     margin-bottom: 60px;
   }
 }
@@ -503,10 +546,10 @@ section {
 }
 @media (max-width: 768px) {
   .overlay h2 {
-    font-size: 1.2rem !important; /* تصغير حجم الخط ليناسب شاشات الجوال */
-    padding: 0 15px; /* إضافة حواف جانبية للنص لضمان عدم ملامسة الحواف */
-    text-align: center; /* التأكد من توسيط النص */
-    line-height: 1.4; /* تحسين المسافة بين الأسطر */
+    font-size: 1.2rem !important;
+    padding: 0 15px;
+    text-align: center;
+    line-height: 1.4;
   }
 }
 /* نهايه الصوره الكبيره  */
@@ -582,18 +625,18 @@ section {
 
 @media (max-width: 768px) {
   .services-grid {
-    grid-template-columns: repeat(2, 1fr) !important; /* إجبار عمودين */
+    grid-template-columns: repeat(2, 1fr) !important;
     gap: 30px 10px !important;
     padding: 10px !important;
   }
 
   .service-img {
-    height: 150px !important; /* تصغير الارتفاع ليناسب العمودين */
+    height: 150px !important;
     object-fit: cover;
   }
 
   .service-name {
-    font-size: 0.9rem !important; /* تصغير الخط لكي لا ينزل لسطرين */
+    font-size: 0.9rem !important;
     padding: 10px 2px !important;
   }
 
@@ -604,7 +647,7 @@ section {
   }
 
   .service-card {
-    border-radius: 40px 40px 10px 10px !important; /* تقليل تقويس الزوايا لتناسب الصغر */
+    border-radius: 40px 40px 10px 10px !important;
   }
 }
 
@@ -718,20 +761,18 @@ section {
   .testimonial-wrapper {
     display: flex;
     flex-direction: column;
-    align-items: center; /* هذا يضمن توسيط العناصر */
+    align-items: center;
     gap: 20px;
     padding: 0 10px;
   }
 
-  /* هنا نتحكم في حجم البوكسات لكي لا تأخذ كامل العرض */
   .testimonials-stack,
   .feedback-form {
-    width: 90%; /* البوكس سيأخذ 90% من عرض الشاشة فقط */
-    max-width: 500px; /* لن يتجاوز هذا العرض حتى لو كانت الشاشة كبيرة */
-    order: 1; /* الترتيب الافتراضي */
+    width: 90%;
+    max-width: 500px;
+    order: 1;
   }
 
-  /* ترتيب الآراء لتكون أولاً */
   .testimonials-stack {
     order: -1;
   }

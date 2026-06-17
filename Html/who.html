@@ -200,7 +200,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        // 1. منطق العدادات (Stats)
+        //  (Stats)
         const counters = document.querySelectorAll(".counter");
         const speed = 200;
 
@@ -222,7 +222,7 @@
           });
         };
 
-        // 2. منطق الـ Testimonials (آراء العملاء)
+        // (آراء العملاء)
         const testimonials = [
           {
             text: '"تجربة استثنائية! الديكور مريح جداً والتعامل راقي."',
@@ -262,21 +262,20 @@
             });
           });
 
-        // 5. الـ Intersection Observer (للظهور التلقائي والعدادات)
-        // 5. الـ Intersection Observer الموحد
+        // Intersection Observer (للظهور التلقائي والعدادات)
+
         const observerOptions = { threshold: 0.1 };
 
         const observer = new IntersectionObserver((entries, observer) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               if (entry.target.classList.contains("stats-bar")) {
-                // 1. نشغل العدادات
+                //هنا نشغل العدادات
                 startCounters();
-                // 2. نجعل الأرقام تظهر (نضيف كلاس active لكل h3 داخل الـ stats-bar)
+                //نجعل الأرقام تظهر (نضيف كلاس active لكل h3 داخل الـ stats-bar)
                 const counters = entry.target.querySelectorAll("h3");
                 counters.forEach((c) => c.classList.add("active"));
               } else {
-                // لباقي العناصر
                 entry.target.classList.add("active");
               }
               observer.unobserve(entry.target);
@@ -284,7 +283,6 @@
           });
         }, observerOptions);
 
-        // ربط العناصر بالمراقب
         document
           .querySelectorAll(".reveal-box, .service-mini-card")
           .forEach((el) => observer.observe(el));

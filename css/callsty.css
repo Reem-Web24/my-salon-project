@@ -12,9 +12,9 @@
   font-size: 2.5rem;
   cursor: pointer;
   position: absolute;
-  top: 15px; /* مسافة من الأعلى */
-  left: 20px; /* هذا سيضعه في الطرف الأيسر من المنيو */
-  z-index: 10002; /* ليكون دائماً فوق المنيو */
+  top: 15px;
+  left: 20px;
+  z-index: 10002;
 }
 
 @media (max-width: 768px) {
@@ -32,7 +32,7 @@
 body {
   background-color: var(--bg-light);
 }
-/* تنسيق النافبار الثابت */
+
 /* التنسيق الأساسي للنافبار */
 
 .logo img {
@@ -68,29 +68,26 @@ body {
   width: 100%;
 }
 
-/* اجعلي النافبار يطفو فوق الهيرو */
 .navbar-inside {
-  position: absolute; /* مهم جداً: يجعله يغطي صورة الهيرو */
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100; /* ليكون فوق صورة الهيرو */
+  z-index: 100;
   display: flex;
   justify-content: flex-start;
   align-items: center;
   padding: 20px 5%;
-  transition: background 0.4s ease; /* لنعومة تغير اللون عند التمرير */
+  transition: background 0.4s ease;
 }
 
-/* عندما يتم تمرير الصفحة (يجب إضافة هذا الكلاس بالجافاسكريبت) */
 .navbar-inside.scrolled {
-  position: fixed; /* يصبح ثابتاً عند التمرير */
+  position: fixed;
   background: rgba(58, 31, 45, 0.95) !important;
   height: 80px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-/* تنسيق اللوجو - اجعليه لا يتأثر بالـ absolute */
 .logo {
   position: absolute;
   right: 5%;
@@ -98,7 +95,6 @@ body {
   transform: translateY(-50%);
 }
 
-/* تنسيق الجوال */
 @media (max-width: 768px) {
   .navbar-inside {
     justify-content: space-between;
@@ -147,7 +143,7 @@ body {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
-/* --- قسم التجميل خلف الهيدر --- */
+
 .hero-bg {
   height: 350px;
   background:
@@ -160,7 +156,7 @@ body {
 /* --- محتوى الصفحة --- */
 .container {
   max-width: 1000px;
-  margin: -100px auto 50px; /* سحب المحتوى للأعلى ليتداخل مع الهيرو */
+  margin: -100px auto 50px;
   padding: 0 20px;
   position: relative;
   z-index: 10;
@@ -323,8 +319,7 @@ body {
   margin-left: 15px;
   text-decoration: none;
 }
-/* الاستجابة للجوال */
-/* زر الهامبرغر الأساسي (مخفي في الديسكتوب) */
+
 .hamburger-menu {
   display: none;
   flex-direction: column;
@@ -395,13 +390,13 @@ body {
     margin-top: -60px !important;
   }
   .main-content {
-    grid-template-columns: 1fr !important; /* جعل الصورة والكرت فوق بعض */
+    grid-template-columns: 1fr !important;
     text-align: center;
   }
   .image-section {
     height: 200px !important;
     order: -1;
-  } /* الصورة فوق */
+  }
   .booking-card {
     padding: 30px 20px !important;
   }
@@ -417,7 +412,6 @@ body {
     font-size: 0.8rem !important;
   }
 
-  /* حركة الـ X للزر */
   .hamburger-menu.active .bar:nth-child(1) {
     transform: rotate(45deg) translate(5px, 6px);
   }

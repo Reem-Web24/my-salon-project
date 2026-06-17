@@ -57,7 +57,7 @@
   right: 0;
   width: 0;
   height: 2px;
-  background-color: #8c93a8; /* لون الشريط (يمكنك تغييره) */
+  background-color: #8c93a8;
   transition: width 0.3s ease;
 }
 
@@ -92,7 +92,6 @@
   border-radius: 5px;
 }
 
-/* التعديل المهم للجوال */
 @media (max-width: 768px) {
   .hamburger-menu {
     display: flex;
@@ -157,14 +156,13 @@ body {
   color: white;
   margin-bottom: 100px;
 }
-/* إزالة الخط الأزرق والتنسيق الافتراضي عن بطاقات الخدمات */
+
 .service-card {
-  text-decoration: none; /* يزيل الخط الذي تحت النص */
-  color: inherit; /* يجعل لون النص يتبع اللون الأصلي المحدد للبطاقة بدل الأزرق */
-  display: block; /* لضمان أن الرابط يأخذ مساحة البطاقة كاملة */
+  text-decoration: none;
+  color: inherit;
+  display: block;
 }
 
-/* التأكد من أن العناوين والفقرات داخل البطاقة لا تتأثر بلون الروابط */
 .service-card h3,
 .service-card p {
   text-decoration: none;
@@ -308,8 +306,6 @@ body {
   left: 125%;
 }
 
-/* استجابة الجوال */
-/* ===== كود الجوال الموحد والشامل (استبدلي القديم بهذا) ===== */
 @media (max-width: 768px) {
   .services-hero {
     background:
@@ -317,13 +313,13 @@ body {
       url("../images/sa.jpg") !important;
     background-size: cover !important;
     background-position: center !important;
-    justify-content: center !important; /* توسيط المحتوى أفقيًا */
+    justify-content: center !important;
     text-align: center !important;
     height: 50vh !important;
   }
 
   .hero-content {
-    transform: none !important; /* إلغاء الإزاحة القديمة */
+    transform: none !important;
     right: auto !important;
     width: 100% !important;
     padding: 0 20px !important;
@@ -332,14 +328,14 @@ body {
   .hero-content h1,
   .services-hero h1,
   .services-hero p {
-    transform: none !important; /* إزالة الـ translateX */
+    transform: none !important;
     text-align: center !important;
     margin: 0 auto 10px auto !important;
   }
 
   /* 4. ضبط شبكة الخدمات للجوال */
   .services-grid {
-    grid-template-columns: 1fr !important; /* كرت واحد في الصف */
+    grid-template-columns: 1fr !important;
     gap: 20px !important;
     margin-bottom: 100px !important;
   }

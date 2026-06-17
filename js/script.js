@@ -8,7 +8,6 @@ window.addEventListener("scroll", function () {
 });
 // ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ
 document.addEventListener("DOMContentLoaded", () => {
-  // نحدد جميع الصور التي تحمل كلاس service-img
   const images = document.querySelectorAll(".service-img");
 
   images.forEach((img) => {
@@ -26,8 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         img.src = imageList[currentIndex];
         img.style.opacity = "1";
-      }, 500); // وقت التبديل
-    }, 3000); // وقت العرض (3000 ملي ثانية = 3 ثواني)
+      }, 500);
+    }, 3000);
   });
 });
 // ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ
@@ -110,7 +109,7 @@ function updateBoxes() {
 
 // تشغيل التغيير التلقائي كل 5 ثواني
 setInterval(updateBoxes, 5000);
-updateBoxes(); // تشغيل فوري عند التحميل
+updateBoxes();
 
 // 3. إرسال النموذج
 document.getElementById("feedbackForm").addEventListener("submit", (e) => {
@@ -130,7 +129,7 @@ function revealSections() {
   reveals.forEach((section) => {
     const windowHeight = window.innerHeight;
     const sectionTop = section.getBoundingClientRect().top;
-    const revealPoint = 150; // المسافة التي يبدأ عندها الظهور
+    const revealPoint = 150;
 
     if (sectionTop < windowHeight - revealPoint) {
       section.classList.add("active");
